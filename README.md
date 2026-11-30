@@ -29,6 +29,6 @@ Pipeline de aprendizaje automático no supervisado desplegado en una instancia *
 python3 -m venv venv
 source venv/bin/activate
 pip install pandas numpy scikit-learn joblib boto3
-python3 practica_segmentacion_ec2.py```
+python3 practica_segmentacion_ec2.py
 
 ---
