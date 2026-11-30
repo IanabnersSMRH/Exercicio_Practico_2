@@ -15,11 +15,11 @@ Pipeline de aprendizaje automático no supervisado desplegado en una instancia *
 
 ---
 
-## Cconclusiones
+## Conclusiones
 
-* Por qué $K = 4$ es el valor óptimo según Coeficiente de Silueta (0.6863) e Índice Davies-Bouldin (0.4625) (y si quieres, también Calinski-Harabasz 4846.2292).
-* Cuánta información retuvo PCA al comprimir de 6 a 2 dimensiones (87.63% de varianza explicada).
-* Cómo se integran los tres archivos .pkl al consumir el modelo en producción (por ejemplo, desde una API REST o un bucket de AWS S3).
+* **Selección de $K = 4$:** En las pruebas de $K \in [2, 5]$, $K = 4$ obtuvo el mayor Coeficiente de Silueta (`0.6863`) y el menor Índice Davies-Bouldin (`0.4625`) —además del mayor Índice Calinski-Harabasz (`4846.2292`)—, lo que indica clústeres bien compactos y separados acordes a los 4 centros simulados.
+* **Compresión con PCA a 2D:** Al reducir de 6 a 2 dimensiones, PCA conservó el `87.63%` de la varianza total explicada, reteniendo la mayor parte de la estructura de los datos para visualización en 2D con una pérdida baja de información (`12.37%`).
+* **Integración de los `.pkl` en producción:** En una API REST o servicio conectado a AWS S3, se descargan y cargan en memoria con `joblib.load()` al iniciar: primero se aplica `scaler_clientes.pkl` (`transform`) a los datos entrantes, luego `modelo_kmeans_clientes.pkl` (`predict`) para asignar el segmento y finalmente `pca_clientes.pkl` (`transform`) si se requieren coordenadas 2D.
 
 ---
 
