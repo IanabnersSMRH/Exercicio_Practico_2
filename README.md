@@ -15,6 +15,14 @@ Pipeline de aprendizaje automático no supervisado desplegado en una instancia *
 
 ---
 
+## Cconclusiones
+
+* Por qué $K = 4$ es el valor óptimo según Coeficiente de Silueta (0.6863) e Índice Davies-Bouldin (0.4625) (y si quieres, también Calinski-Harabasz 4846.2292).
+* Cuánta información retuvo PCA al comprimir de 6 a 2 dimensiones (87.63% de varianza explicada).
+* Cómo se integran los tres archivos .pkl al consumir el modelo en producción (por ejemplo, desde una API REST o un bucket de AWS S3).
+
+---
+
 ## Requisitos e Instalación
 
 ```bash
@@ -22,3 +30,5 @@ python3 -m venv venv
 source venv/bin/activate
 pip install pandas numpy scikit-learn joblib boto3
 python3 practica_segmentacion_ec2.py```
+
+---
