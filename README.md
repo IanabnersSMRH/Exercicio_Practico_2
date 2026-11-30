@@ -31,4 +31,3 @@ source venv/bin/activate
 pip install pandas numpy scikit-learn joblib boto3
 python3 practica_segmentacion_ec2.py
 
----
