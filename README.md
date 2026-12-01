@@ -23,6 +23,24 @@ Pipeline de aprendizaje automático no supervisado desplegado en una instancia *
 
 ---
 
+## Resultados obtenidos
+
+* **Mejores hiperparámetros (`GridSearchCV`, 5-Fold):** `criterion='entropy'`, `max_depth=8`, `n_estimators=100`
+* **Matriz de confusión:** `[[173, 6], [6, 15]]`
+* **Clase `Fraude (1)`:** `precision: 0.71`, `recall: 0.71`, `f1-score: 0.71` (soporte: 21)
+* **Clase `Normal (0)`:** `precision: 0.97`, `recall: 0.97`, `f1-score: 0.97` (soporte: 179)
+* **Accuracy general:** `0.94`
+* **ROC-AUC Score:** `0.8319`
+
+---
+
+### Comentarios personales
+
+* **Recall de la clase `Fraude (1)` (`0.71`):** En el conjunto de prueba de 200 transacciones, el modelo detectó 15 de los 21 fraudes reales y dejó pasar 6 (además de registrar 6 falsos positivos en transacciones normales). Aunque `class_weight='balanced'` ayuda a compensar el desbalance, en un escenario bancario real conviene analizar si se ajusta el umbral de clasificación para reducir aún más los fraudes no detectados.
+* **ROC-AUC Score (`0.8319`):** Indica una buena capacidad de discriminación entre operaciones normales y fraudulentas a través de distintos umbrales, con un rendimiento sólido para este dataset simulado y margen para seguir iterando con más datos o ingeniería de características.
+
+---
+
 ## Requisitos e Instalación
 
 ```bash
