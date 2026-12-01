@@ -1,4 +1,3 @@
-# Exercicio Practico 2
 # Segmentación de Clientes con Aprendizaje No Supervisado en AWS EC2 y S3
 
 Pipeline de aprendizaje automático no supervisado desplegado en una instancia **Ubuntu en AWS EC2**, enfocado en la segmentación multivariada de clientes de comercio electrónico. El flujo abarca la estandarización de variables con `StandardScaler`, la selección del número óptimo de clústeres ($K$) mediante métricas de validación interna, la reducción de dimensionalidad a 2D con **PCA**, y la serialización y carga de los artefactos entrenados (`.pkl`) hacia un bucket de **Amazon S3**.
@@ -23,29 +22,35 @@ Pipeline de aprendizaje automático no supervisado desplegado en una instancia *
 
 ---
 
-## Resultados obtenidos
 
-* **Mejores hiperparámetros (`GridSearchCV`, 5-Fold):** `criterion='entropy'`, `max_depth=8`, `n_estimators=100`
-* **Matriz de confusión:** `[[173, 6], [6, 15]]`
-* **Clase `Fraude (1)`:** `precision: 0.71`, `recall: 0.71`, `f1-score: 0.71` (soporte: 21)
-* **Clase `Normal (0)`:** `precision: 0.97`, `recall: 0.97`, `f1-score: 0.97` (soporte: 179)
-* **Accuracy general:** `0.94`
-* **ROC-AUC Score:** `0.8319`
 
 ---
 
-### Comentarios personales
+## Instalación y ejecución
 
-* **Recall de la clase `Fraude (1)` (`0.71`):** En el conjunto de prueba de 200 transacciones, el modelo detectó 15 de los 21 fraudes reales y dejó pasar 6 (además de registrar 6 falsos positivos en transacciones normales). Aunque `class_weight='balanced'` ayuda a compensar el desbalance, en un escenario bancario real conviene analizar si se ajusta el umbral de clasificación para reducir aún más los fraudes no detectados.
-* **ROC-AUC Score (`0.8319`):** Indica una buena capacidad de discriminación entre operaciones normales y fraudulentas a través de distintos umbrales, con un rendimiento sólido para este dataset simulado y margen para seguir iterando con más datos o ingeniería de características.
+1. Clonar el repositorio y entrar a la carpeta del proyecto:
+   ```bash
+   git clone [https://github.com/IanabnersSMRH/Exercicio_Practico_2.git](https://github.com/IanabnersSMRH/Exercicio_Practico_2.git)
+   cd Exercicio_Practico_2
+   ```
 
----
+2. Crear y activar el entorno virtual e instalar dependencias:
+   ```bash
+   python3 -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+   ```
 
-## Requisitos e Instalación
+3. Configurar las credenciales de AWS y el nombre de tu bucket en el entorno antes de ejecutar (sin dejar valores reales hardcodeados en el código al subir a Git):
+   ```bash
+   export AWS_ACCESS_KEY_ID="TU_ACCESS_KEY"
+   export AWS_SECRET_ACCESS_KEY="TU_SECRET_KEY"
+   export AWS_SESSION_TOKEN="TU_SESSION_TOKEN"
+   export AWS_DEFAULT_REGION="us-east-1"
+   export S3_BUCKET_NAME="nombre-de-tu-bucket"
+   ```
 
-```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install pandas numpy scikit-learn joblib boto3
-python3 practica_segmentacion_ec2.py
-
+4. Ejecutar el pipeline para entrenar, evaluar, serializar los archivos `.pkl` y subirlos a S3:
+   ```bash
+   python3 practica_segmentacion_ec2.py
+   ```
