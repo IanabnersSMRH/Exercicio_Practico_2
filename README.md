@@ -46,6 +46,7 @@ Pipeline de aprendizaje automático no supervisado desplegado en una instancia *
    export S3_BUCKET_NAME="nombre-de-tu-bucket"
    ```
 
+
 4. Ejecutar el pipeline para entrenar, evaluar, serializar los archivos `.pkl` y subirlos a S3:
    ```bash
    python3 practica_segmentacion_ec2.py
