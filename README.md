@@ -30,7 +30,7 @@ Pipeline de aprendizaje automático no supervisado desplegado en una instancia *
 
 1. Clonar el repositorio y entrar a la carpeta del proyecto:
    ```bash
-   git clone [https://github.com/IanabnersSMRH/Exercicio_Practico_2.git](https://github.com/IanabnersSMRH/Exercicio_Practico_2.git)
+   git clone https://github.com/IanabnersSMRH/Exercicio_Practico_2.git
    cd Exercicio_Practico_2
    ```
 
