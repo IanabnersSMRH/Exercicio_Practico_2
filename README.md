@@ -22,10 +22,6 @@ Pipeline de aprendizaje automático no supervisado desplegado en una instancia *
 
 ---
 
-
-
----
-
 ## Instalación y ejecución
 
 1. Clonar el repositorio y entrar a la carpeta del proyecto:
